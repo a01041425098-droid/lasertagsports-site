@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://a01041425098-droid.github.io/lasertagsports-site/sitemap.xml
