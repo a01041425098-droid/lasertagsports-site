@@ -114,6 +114,13 @@ button{font:inherit; color:inherit; cursor:pointer}
   }
 }
 @media (min-width:901px){ .site-nav .nav-tel{display:none} }
+/* 데스크톱 좁은 폭(901~1100px): 가이드 메뉴 추가로 한 줄 유지를 위한 압축 */
+@media (min-width:901px) and (max-width:1100px){
+  .header-inner{gap:10px}
+  .site-nav{gap:2px}
+  .site-nav a{padding:7px 8px; font-size:.84rem}
+  .header-tel{padding:8px 12px; font-size:.82rem; margin-left:4px; gap:6px}
+}
 
 /* ---------- Buttons ---------- */
 .btn{
