@@ -1,4 +1,10 @@
 /* 레이저태그스포츠 — 단일 페이지 스타일 (모바일 우선) */
+/* ---------- Pretendard 자체 호스팅 서브셋 (SIL Open Font License 1.1) ---------- */
+@font-face{font-family:Pretendard; font-style:normal; font-weight:400; font-display:swap; src:url("../fonts/Pretendard-Regular.woff2") format("woff2")}
+@font-face{font-family:Pretendard; font-style:normal; font-weight:600; font-display:swap; src:url("../fonts/Pretendard-SemiBold.woff2") format("woff2")}
+@font-face{font-family:Pretendard; font-style:normal; font-weight:700; font-display:swap; src:url("../fonts/Pretendard-Bold.woff2") format("woff2")}
+@font-face{font-family:Pretendard; font-style:normal; font-weight:800; font-display:swap; src:url("../fonts/Pretendard-ExtraBold.woff2") format("woff2")}
+@font-face{font-family:Pretendard; font-style:normal; font-weight:900; font-display:swap; src:url("../fonts/Pretendard-Black.woff2") format("woff2")}
 :root{
   --bg:#070b14;
   --bg-2:#0c1322;
@@ -154,7 +160,7 @@ button{font:inherit; color:inherit; cursor:pointer}
   letter-spacing:-.035em; text-wrap:balance;
 }
 .hero h1 .h1-top{display:block; font-size:.5em; font-weight:800; letter-spacing:-.01em; color:#cfe0f5; margin-bottom:8px; line-height:1.35}
-.grad{background:linear-gradient(100deg, #67e8f9 0%, #22d3ee 38%, #f0408c 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.grad{display:inline-block; letter-spacing:0; background:linear-gradient(100deg, #67e8f9 0%, #22d3ee 38%, #f0408c 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent}
 .h1-paren{display:inline-block; font-size:.42em; font-weight:600; color:var(--muted); letter-spacing:0; margin-left:.25em; vertical-align:middle; white-space:nowrap}
 .hero-lead{margin-top:18px; font-size:clamp(1.02rem, 2.1vw, 1.22rem); color:#d5e1f2; font-weight:600; max-width:46ch}
 .hero-lead b{color:#fff}
@@ -302,6 +308,30 @@ button{font:inherit; color:inherit; cursor:pointer}
 .flashpad-tags{margin-top:16px; display:flex; flex-wrap:wrap; gap:8px}
 .flashpad-tags span{padding:6px 11px; border-radius:999px; font-size:.78rem; font-weight:700; background:rgba(255,176,32,.12); color:#ffd27d; border:1px solid rgba(255,176,32,.30)}
 
+/* ---------- FAQ ---------- */
+.faq-section{background:linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 55%, var(--bg) 100%)}
+.trust-chips{display:flex; flex-wrap:wrap; gap:10px; margin:-20px 0 26px}
+.trust-chips span{display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; font-size:.86rem; font-weight:700; color:#dce8f8; background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.28)}
+.trust-chips span::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--cyan); box-shadow:0 0 8px var(--cyan)}
+.faq-list{display:grid; gap:12px}
+.faq-item{border:1px solid var(--line); border-radius:16px; background:var(--panel); overflow:hidden; transition:border-color .2s, background .2s}
+.faq-item[open]{border-color:rgba(34,211,238,.45); background:linear-gradient(160deg, var(--panel-2), #0f1729)}
+.faq-item summary{list-style:none; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; cursor:pointer; font-weight:800; font-size:1.02rem; color:var(--text); line-height:1.45}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:#fff}
+.faq-q{flex:1 1 auto}
+.faq-chev{position:relative; flex:0 0 auto; width:28px; height:28px; border-radius:50%; border:1px solid var(--line-strong); background:rgba(255,255,255,.04); transition:border-color .2s, background .2s}
+.faq-chev::before,.faq-chev::after{content:""; position:absolute; left:50%; top:50%; width:12px; height:2px; background:var(--cyan); border-radius:2px; transform:translate(-50%,-50%)}
+.faq-chev::after{transform:translate(-50%,-50%) rotate(90deg); transition:transform .2s}
+.faq-item[open] .faq-chev::after{transform:translate(-50%,-50%) rotate(0deg)}
+.faq-item[open] .faq-chev{border-color:rgba(34,211,238,.55); background:rgba(34,211,238,.10)}
+.faq-answer{padding:0 20px 20px}
+.faq-answer p{padding-top:14px; border-top:1px solid var(--line); color:#cfdbee; font-size:.96rem; line-height:1.78}
+.faq-cta{margin-top:26px; padding:22px 24px; border-radius:var(--radius); border:1px solid var(--line); background:linear-gradient(135deg, rgba(34,211,238,.08), rgba(240,64,140,.08)); display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap}
+.faq-cta p{color:#cfdcef; font-size:.95rem; line-height:1.6}
+.faq-cta p b{color:#fff}
+.faq-cta-actions{display:flex; flex-wrap:wrap; gap:10px}
+
 /* ---------- CTA band ---------- */
 .cta-band{
   position:relative; overflow:hidden;
@@ -365,6 +395,12 @@ button{font:inherit; color:inherit; cursor:pointer}
   .cta-actions .btn{flex:1 1 100%}
   .flashpad-body{padding:22px}
   .section-head{margin-bottom:32px}
+  .trust-chips{margin:-12px 0 22px}
+  .faq-item summary{padding:16px; font-size:.97rem}
+  .faq-answer{padding:0 16px 18px}
+  .faq-cta{padding:20px 18px}
+  .faq-cta-actions{width:100%}
+  .faq-cta-actions .btn{flex:1 1 100%}
 }
 @media (max-width:420px){
   .brand-name{font-size:.95rem}
