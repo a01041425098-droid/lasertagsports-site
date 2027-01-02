@@ -1,4 +1,9 @@
+# 비공개 전환 (2027-01-02, 사용자 지시 "내려놔") — 검색 노출 전면 차단
+# 백업 메모 — 기존 robots.txt 내용:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://lasertag.kr/sitemap.xml
+# 재공개 시: 아래 Disallow 라인을 지우고 모든 HTML의 <meta name="robots" content="noindex, nofollow">를
+#   <meta name="robots" content="index, follow">로 되돌린 뒤 sitemap.xml을 검색엔진에 제출합니다.
 User-agent: *
-Allow: /
-
-Sitemap: https://lasertag.kr/sitemap.xml
+Disallow: /
